@@ -107,6 +107,10 @@ function makeGuess(guessedDriver) {
     
     let allCorrect = true;
 
+    // "Close" = within the absolute margin or 20% of the answer, whichever is larger.
+    const closeMargin = { firstYear: 3, lastYear: 3, wcs: 1, wins: 3, podiums: 5, points: 50, poles: 3, gps: 20 };
+    const isClose = (cat, guess, target) => Math.abs(target - guess) <= Math.max(closeMargin[cat], cat.endsWith('Year') ? 0 : Math.abs(target) * 0.2);
+
     categories.forEach(cat => {
         const cell = document.createElement('div');
         cell.className = 'guess-cell';
@@ -119,6 +123,7 @@ function makeGuess(guessedDriver) {
             cell.textContent = guessedValue;
         } else {
             allCorrect = false;
+            if (isClose(cat, guessedValue, targetValue)) cell.classList.add('close');
             const arrow = document.createElement('div');
             arrow.className = 'arrow';
             arrow.innerHTML = targetValue > guessedValue ? '▲' : '▼';
