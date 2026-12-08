@@ -7,6 +7,9 @@ let correctCells = 0;
 let activeCell = null;
 let cellFails = Array(3).fill().map(() => Array(3).fill(0));
 let failedCells = 0;
+let daily = false; // today's grid, the same for everyone
+let rand = Math.random;
+let cellState = []; // per cell: null, { ok: true, name } or { ok: false, name }
 
 // Elements
 const gridContainer = document.getElementById('grid-container');
@@ -105,7 +108,7 @@ Papa.parse('driver_statistics.csv', {
     skipEmptyLines: true,
     complete: function(results) {
         processData(results.data);
-        facesReady.then(startGame);
+        facesReady.then(startDaily);
     }
 });
 
@@ -236,7 +239,8 @@ function generateGrid() {
         let typeCounts = { nationality: 0, team: 0, year: 0, stat: 0, raced_with: 0 };
         let selected = [];
         
-        let shuffled = [...allConditions].sort(() => Math.random() - 0.5);
+        let shuffled = [...allConditions];
+        for (let i = shuffled.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]; }
         
         function canAdd(c) {
             if (selected.includes(c)) return false;
@@ -287,7 +291,69 @@ function generateGrid() {
     return null;
 }
 
+function startDaily() {
+    daily = true;
+    startGame();
+    const saved = GameDaily.saved('bingo');
+    if (saved?.cells) {
+        saved.cells.forEach((cell, i) => {
+            if (!cell) return;
+            const r = Math.floor(i / 3), c = i % 3;
+            const el = document.getElementById(`cell-${r}-${c}`);
+            cellState[i] = cell;
+            usedDrivers.add(cell.name);
+            if (cell.ok) { el.classList.add('correct'); correctCells++; }
+            else { el.classList.add('revealed'); failedCells++; }
+            fillCell(el, cell.name);
+        });
+        (saved.fails || []).forEach((row, r) => row.forEach((n, c) => {
+            cellFails[r][c] = n;
+            const marker = document.getElementById(`fails-${r}-${c}`);
+            if (marker && n && !cellState[r * 3 + c]) marker.textContent = '❌'.repeat(n);
+        }));
+        statusSpan.textContent = failedCells;
+    }
+    if (saved?.done) {
+        if (failedCells >= 3) revealRemaining();
+        showDailyCard(false);
+    }
+}
+
+function startRandom() {
+    daily = false;
+    gameOverModal.classList.add('hidden');
+    document.getElementById('daily-card').classList.add('hidden');
+    startGame();
+}
+
+function saveDaily(done) {
+    if (daily) GameDaily.save('bingo', { cells: cellState, fails: cellFails, done });
+}
+
+function showDailyCard(send) {
+    const hits = cellState.filter(c => c && c.ok).length;
+    const squares = cellState.map(c => !c ? '⬛' : c.ok ? '🟩' : '🟥');
+    const grid = [0, 3, 6].map(i => squares.slice(i, i + 3).join('')).join('\n');
+    const en = () => GameI18n.language === 'en';
+    GameDaily.renderCard(document.getElementById('daily-card'), {
+        game: 'bingo',
+        board: send ? GameDaily.submit('bingo', hits) : undefined,
+        grid,
+        unit: n => en() ? `${n}/9 squares` : `${n}/9 casillas`,
+        headline: () => en() ? `${hits} of 9 squares` : `${hits} de 9 casillas`,
+        share: () => ({
+            es: `Completé ${hits}/9 casillas en el Bingo de F1 del día Nº ${GameDaily.number}.`,
+            en: `I filled ${hits}/9 squares on F1 Bingo of the day No. ${GameDaily.number}.`
+        }),
+        onRandom: startRandom
+    });
+    document.getElementById('daily-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
 function startGame() {
+    rand = daily ? GameDaily.rng('bingo') : Math.random;
+    GameDaily.modeLabel(document.getElementById('daily-mode'), daily);
+    cellState = Array(9).fill(null);
     grid = generateGrid();
     cellFails = Array(3).fill().map(() => Array(3).fill(0));
     failedCells = 0;
@@ -397,7 +463,9 @@ function submitGuess(driver) {
         usedDrivers.add(driver.name);
         cellEl.classList.add('correct');
         fillCell(cellEl, driver.name);
+        cellState[r * 3 + c] = { ok: true, name: driver.name };
         correctCells++;
+        saveDaily(false);
         
         if (correctCells + failedCells >= 9) {
             if (failedCells < 3) endGame(true);
@@ -411,6 +479,7 @@ function submitGuess(driver) {
         cellFails[r][c]++;
         let failsIndicator = document.getElementById(`fails-${r}-${c}`);
         if (failsIndicator) failsIndicator.textContent = '❌'.repeat(cellFails[r][c]);
+        saveDaily(false);
         
         if (cellFails[r][c] >= 3) {
             // Reveal cell
@@ -420,7 +489,9 @@ function submitGuess(driver) {
             if (validDriver) usedDrivers.add(validDriver.name);
             cellEl.classList.add('revealed');
             if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
+            cellState[r * 3 + c] = { ok: false, name: validDriver ? validDriver.name : '' };
             failedCells++;
+            saveDaily(false);
             updateStatus();
             
             if (correctCells + failedCells >= 9 && failedCells < 3) {
@@ -430,26 +501,34 @@ function submitGuess(driver) {
     }
 }
 
+/** Shows an answer in every cell still empty. */
+function revealRemaining() {
+    for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 3; c++) {
+            let cellEl = document.getElementById(`cell-${r}-${c}`);
+            if (!cellEl.classList.contains('correct') && !cellEl.classList.contains('revealed')) {
+                let validDriver = driversData.find(d => matches(d, grid.rows[r]) && matches(d, grid.cols[c]) && !usedDrivers.has(d.name));
+                if (!validDriver) validDriver = driversData.find(d => matches(d, grid.rows[r]) && matches(d, grid.cols[c]));
+                if (validDriver) usedDrivers.add(validDriver.name);
+                cellEl.classList.add('revealed');
+                if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
+            }
+        }
+    }
+}
+
 function endGame(win) {
+    if (daily) {
+        saveDaily(true);
+        if (!win) revealRemaining();
+        return showDailyCard(true);
+    }
     if (win) {
         gameOverTitle.textContent = "You Win!";
     } else {
         gameOverTitle.textContent = "Game Over!";
         
-        // Reveal all remaining empty cells
-        for (let r = 0; r < 3; r++) {
-            for (let c = 0; c < 3; c++) {
-                let cellEl = document.getElementById(`cell-${r}-${c}`);
-                if (!cellEl.classList.contains('correct') && !cellEl.classList.contains('revealed')) {
-                    let validDriver = driversData.find(d => matches(d, grid.rows[r]) && matches(d, grid.cols[c]) && !usedDrivers.has(d.name));
-                    if (!validDriver) validDriver = driversData.find(d => matches(d, grid.rows[r]) && matches(d, grid.cols[c]));
-                    
-                    if (validDriver) usedDrivers.add(validDriver.name);
-                    cellEl.classList.add('revealed');
-                    if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
-                }
-            }
-        }
+        revealRemaining();
     }
     gameOverModal.classList.remove('hidden');
     if (window.GameShare) {
@@ -460,6 +539,4 @@ function endGame(win) {
     }
 }
 
-playAgainBtn.addEventListener('click', () => {
-    startGame();
-});
+playAgainBtn.addEventListener('click', startRandom);
