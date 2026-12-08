@@ -8,6 +8,8 @@ let replaceLeftNext = false; // Alternates every round
 let keptSide = null; // Track which driver was kept
 let currentMode = 'wins'; // 'wins' or 'gps'
 let seenDrivers = []; // Track recently seen drivers
+let daily = false; // Today's challenge: the same pairs for everyone, by race wins
+let rand = Math.random;
 
 // Load drivers data
 async function loadData() {
@@ -58,7 +60,7 @@ function getRandomDriver() {
     let candidate;
     let attempts = 0;
     do {
-        const index = Math.floor(Math.random() * drivers.length);
+        const index = Math.floor(rand() * drivers.length);
         candidate = drivers[index];
         attempts++;
         if (attempts > 1000) break; // Safety fallback
@@ -74,6 +76,12 @@ function getRandomDriver() {
 
 function initGame() {
     score = 0;
+    rand = daily ? GameDaily.rng('higher-lower') : Math.random;
+    seenDrivers = [];
+    GameDaily.modeLabel(document.getElementById('daily-mode'), daily);
+    document.getElementById('daily-card').classList.add('hidden');
+    document.getElementById('game-over-normal').classList.remove('hidden');
+    if (daily) GameDaily.save('higher-lower', { score: 0, done: false });
     document.getElementById('score').innerText = score;
     document.getElementById('game-over').classList.add('hidden');
     
@@ -157,6 +165,7 @@ function guess(choice) {
     if (isCorrect) {
         score++;
         document.getElementById('score').innerText = score;
+        if (daily) GameDaily.save('higher-lower', { score, done: false });
         if (score > highScore) {
             highScore = score;
             document.getElementById('high-score').innerText = highScore;
@@ -189,9 +198,47 @@ function renderShare() {
 }
 
 function gameOver() {
+    if (daily) return finishDaily(score, true);
     document.getElementById('final-score').innerText = score;
     document.getElementById('game-over').classList.remove('hidden');
     renderShare();
+}
+
+function finishDaily(finalScore, send) {
+    GameDaily.save('higher-lower', { score: finalScore, done: true });
+    document.getElementById('main-menu').classList.add('hidden');
+    document.getElementById('game-over').classList.remove('hidden');
+    document.getElementById('game-over-normal').classList.add('hidden');
+    const rows = [];
+    for (let i = 0; i < finalScore; i += 10) rows.push('🟩'.repeat(Math.min(10, finalScore - i)));
+    rows.push('🟥');
+    const en = () => GameI18n.language === 'en';
+    const unit = n => en() ? `a streak of ${n}` : `racha de ${n}`;
+    GameDaily.renderCard(document.getElementById('daily-card'), {
+        game: 'higher-lower',
+        board: send ? GameDaily.submit('higher-lower', finalScore) : undefined,
+        grid: rows.join('\n'),
+        unit,
+        headline: () => en() ? `Streak of ${finalScore}` : `Racha de ${finalScore}`,
+        share: () => ({
+            es: `Hice una racha de ${finalScore} en el Higher or Lower del día Nº ${GameDaily.number}.`,
+            en: `I got a streak of ${finalScore} on Higher or Lower of the day No. ${GameDaily.number}.`
+        }),
+        onRandom: () => { daily = false; backToMenu(); }
+    });
+}
+
+/** Opens with today's challenge; a finished (or abandoned) day shows its result instead. */
+function startDaily() {
+    const saved = GameDaily.saved('higher-lower');
+    daily = true;
+    if (saved) return finishDaily(saved.score || 0, !saved.done);
+    startGame('wins');
+}
+
+function startRandom(mode) {
+    daily = false;
+    startGame(mode);
 }
 
 function startGame(mode) {
@@ -202,5 +249,9 @@ function startGame(mode) {
 
 function backToMenu() {
     document.getElementById('game-over').classList.add('hidden');
+    document.getElementById('daily-card').classList.add('hidden');
+    GameDaily.modeLabel(document.getElementById('daily-mode'), false);
     document.getElementById('main-menu').classList.remove('hidden');
 }
+
+startDaily();

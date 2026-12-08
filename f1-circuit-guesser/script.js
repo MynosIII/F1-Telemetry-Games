@@ -4,6 +4,9 @@ let currentCircuit = null;
 let currentLayout = null;
 let score = 0;
 let remainingCircuits = [];
+const DAILY_ROUNDS = 10;
+let dailyRounds = []; // today's circuits, layouts and options, the same for everyone
+let dailyResults = []; // true / false per answered round
 
 // DOM Elements
 const homeScreen = document.getElementById('home-screen');
@@ -61,6 +64,60 @@ async function init() {
     document.getElementById('btn-back').addEventListener('click', showHome);
     
     hardForm.addEventListener('submit', handleHardSubmit);
+    document.getElementById('btn-daily-mode').addEventListener('click', startDaily);
+    startDaily();
+}
+
+/** Ten circuits with four options each, drawn from today's seed. */
+function buildDailyRounds() {
+    const rand = GameDaily.rng('circuito');
+    const pool = [...circuits].sort((a, b) => a.id.localeCompare(b.id));
+    const rounds = [];
+    for (let i = 0; i < DAILY_ROUNDS && pool.length; i++) {
+        const circuit = pool.splice(Math.floor(rand() * pool.length), 1)[0];
+        const layout = circuit.layouts[Math.floor(rand() * circuit.layouts.length)];
+        const options = [circuit.id];
+        while (options.length < 4) {
+            const other = circuits[Math.floor(rand() * circuits.length)].id;
+            if (!options.includes(other)) options.push(other);
+        }
+        for (let j = options.length - 1; j > 0; j--) { const k = Math.floor(rand() * (j + 1)); [options[j], options[k]] = [options[k], options[j]]; }
+        rounds.push({ id: circuit.id, layout, options });
+    }
+    return rounds;
+}
+
+function startDaily() {
+    if (!circuits.length) return;
+    dailyRounds = buildDailyRounds();
+    const saved = GameDaily.saved('circuito');
+    dailyResults = Array.isArray(saved?.results) ? saved.results.slice(0, DAILY_ROUNDS) : [];
+    if (saved?.done || dailyResults.length >= DAILY_ROUNDS) return finishDaily(!saved?.done);
+    startGame('daily');
+}
+
+function finishDaily(send) {
+    GameDaily.save('circuito', { results: dailyResults, done: true });
+    showHome();
+    const hits = dailyResults.filter(Boolean).length;
+    const en = () => GameI18n.language === 'en';
+    const unit = n => en() ? `${n}/${DAILY_ROUNDS} circuits` : `${n}/${DAILY_ROUNDS} circuitos`;
+    GameDaily.renderCard(document.getElementById('daily-card'), {
+        game: 'circuito',
+        board: send ? GameDaily.submit('circuito', hits) : undefined,
+        grid: dailyResults.map(ok => ok ? '🟩' : '🟥').join(''),
+        unit,
+        headline: () => en() ? `${hits} of ${DAILY_ROUNDS} circuits` : `${hits} de ${DAILY_ROUNDS} circuitos`,
+        share: () => ({
+            es: `Reconocí ${hits}/${DAILY_ROUNDS} circuitos en el desafío diario Nº ${GameDaily.number}.`,
+            en: `I recognised ${hits}/${DAILY_ROUNDS} circuits in daily challenge No. ${GameDaily.number}.`
+        }),
+        onRandom: () => {
+            document.getElementById('daily-card').classList.add('hidden');
+            document.querySelector('.modes-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    });
+    document.getElementById('btn-daily-mode').classList.add('hidden');
 }
 
 function startGame(mode) {
@@ -69,8 +126,9 @@ function startGame(mode) {
         return;
     }
     currentMode = mode;
-    score = 0;
-    updateScore(0);
+    score = mode === 'daily' ? dailyResults.filter(Boolean).length : 0;
+    updateScore(score);
+    GameDaily.modeLabel(document.getElementById('daily-mode'), mode === 'daily');
     remainingCircuits = [...circuits];
     
     homeScreen.classList.remove('active');
@@ -79,7 +137,7 @@ function startGame(mode) {
     easyControls.classList.add('hidden');
     hardControls.classList.add('hidden');
     
-    if (mode === 'easy') {
+    if (mode === 'easy' || mode === 'daily') {
         easyControls.classList.remove('hidden');
     } else {
         hardControls.classList.remove('hidden');
@@ -89,6 +147,7 @@ function startGame(mode) {
 }
 
 function showHome() {
+    GameDaily.modeLabel(document.getElementById('daily-mode'), false);
     gameScreen.classList.remove('active');
     homeScreen.classList.add('active');
     feedbackContainer.classList.add('hidden');
@@ -98,6 +157,19 @@ function showHome() {
 function nextRound() {
     feedbackContainer.classList.add('hidden');
     gameScreen.classList.remove('round-over');
+
+    if (currentMode === 'daily') {
+        if (dailyResults.length >= DAILY_ROUNDS) return finishDaily(true);
+        const round = dailyRounds[dailyResults.length];
+        easyControls.classList.remove('hidden');
+        currentCircuit = circuits.find(c => c.id === round.id);
+        currentLayout = round.layout;
+        loadAndDisplayCircuit(currentLayout, 'easy');
+        renderOptions(round.options.map(id => circuits.find(c => c.id === id)));
+        document.getElementById('daily-progress').textContent = ` · ${dailyResults.length + 1}/${DAILY_ROUNDS}`;
+        return;
+    }
+    document.getElementById('daily-progress').textContent = '';
     
     if (currentMode === 'easy') {
         easyControls.classList.remove('hidden');
@@ -137,7 +209,11 @@ function setupEasyMode() {
     
     // Shuffle options
     options.sort(() => Math.random() - 0.5);
-    
+    renderOptions(options);
+}
+
+function renderOptions(options) {
+    optionsGrid.innerHTML = '';
     options.forEach(opt => {
         const btn = document.createElement('button');
         btn.className = 'option-btn';
@@ -215,11 +291,30 @@ function checkFuzzyMatch(guess, circuit) {
 
 function handleWin() {
     updateScore(score + 1);
+    if (currentMode === 'daily') return dailyAnswer(true);
     showFeedback(true);
 }
 
 function handleLoss() {
+    if (currentMode === 'daily') return dailyAnswer(false);
     showFeedback(false);
+}
+
+/** In the daily challenge a miss doesn't end the run: all ten circuits are played. */
+function dailyAnswer(ok) {
+    dailyResults.push(ok);
+    GameDaily.save('circuito', { results: dailyResults, done: false });
+    easyControls.classList.add('hidden');
+    feedbackContainer.classList.remove('hidden');
+    feedbackContainer.className = `feedback ${ok ? 'success' : 'error'}`;
+    feedbackTitle.textContent = ok ? 'Correct!' : 'Wrong';
+    feedbackDesc.innerHTML = ok
+        ? `You guessed it right. It's <strong>${currentCircuit.name}</strong>.`
+        : `The correct answer was <strong>${currentCircuit.name}</strong>.`;
+    shareContainer.classList.add('hidden');
+    const last = dailyResults.length >= DAILY_ROUNDS;
+    btnNext.textContent = last ? 'See result' : 'Next Circuit';
+    btnNext.onclick = last ? () => finishDaily(true) : nextRound;
 }
 
 function showFeedback(isWin) {

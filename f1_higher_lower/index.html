@@ -10,9 +10,10 @@
 <script src="/shared/game-language.js"></script>
 <script src="/shared/game-images.js"></script>
 <script src="/shared/game-share.js"></script>
+<script src="/shared/daily.js"></script>
 </head>
 <body data-game="f1_higher_lower">
-    <div class="top-bar" id="top-bar-text">Click the one with more wins</div>
+    <div class="top-bar"><span id="top-bar-text">Click the one with more wins</span> <span id="daily-mode"></span></div>
     <div class="game-container">
         <div class="score-display">Score: <span id="score">0</span></div>
         <div class="high-score-display">High Score: <span id="high-score">0</span></div>
@@ -40,6 +41,7 @@
         </div>
         
         <div class="game-over-screen hidden" id="game-over">
+            <div id="game-over-normal">
             <h2>Game Over</h2>
             <p>You scored: <span id="final-score"></span></p>
             <div class="game-over-buttons">
@@ -47,14 +49,16 @@
                 <button class="btn btn-mode" onclick="backToMenu()">Back to Menu</button>
             </div>
             <div id="share-container"></div>
+            </div>
+            <section id="daily-card" class="hidden" aria-live="polite"></section>
         </div>
 
-        <div class="main-menu-screen" id="main-menu">
+        <div class="main-menu-screen hidden" id="main-menu">
             <h2>F1 Higher or Lower</h2>
             <p>Select Game Mode</p>
             <div class="main-menu-buttons">
-                <button class="btn btn-mode" onclick="startGame('wins')">By Race Wins</button>
-                <button class="btn btn-mode" onclick="startGame('gps')">By Raced GPs</button>
+                <button class="btn btn-mode" onclick="startRandom('wins')">By Race Wins</button>
+                <button class="btn btn-mode" onclick="startRandom('gps')">By Raced GPs</button>
             </div>
         </div>
     </div>

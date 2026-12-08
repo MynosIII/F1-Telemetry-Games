@@ -11,15 +11,17 @@
 <script src="/shared/game-language.js"></script>
 <script src="/shared/game-images.js"></script>
 <script src="/shared/game-share.js"></script>
+<script src="/shared/daily.js"></script>
 </head>
 <body data-game="f1-bingo">
     <div id="app">
         <header>
-            <h1>F1 Bingo Matrix</h1>
+            <div><h1>F1 Bingo Matrix</h1><p id="daily-mode"></p></div>
             <div id="status-container">Failed Cells: <span id="failed-cells">0</span> / 3</div>
         </header>
-        <p class="game-help">Pick a cell and name a driver who meets both its row and column. Use each driver once. Three mistakes reveal a cell; three lost cells end the game.</p>
+        <p class="game-help">Every day there is a new grid, the same for everyone. Pick a cell and name a driver who meets both its row and column. Use each driver once. Three mistakes reveal a cell; three lost cells end the game.</p>
 <main>
+            <section id="daily-card" class="hidden" aria-live="polite"></section>
             <div id="grid-container">
                 <!-- Grid will be generated here -->
             </div>
