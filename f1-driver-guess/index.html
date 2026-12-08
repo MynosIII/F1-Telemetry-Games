@@ -10,15 +10,17 @@
 <script src="/shared/game-language.js"></script>
 <script src="/shared/game-images.js"></script>
 <script src="/shared/game-share.js"></script>
+<script src="/shared/daily.js"></script>
 </head>
 <body data-game="f1-driver-guess">
     <header>
         <h1>F1 Driver Guess</h1>
+        <p id="daily-mode"></p>
         <div class="stats-header">
             <div><span>Seasons</span><br><span>1950-2026</span></div>
             <div><span>Stat mode</span><br><span>All</span></div>
-            <div><span>Game mode</span><br><span>Random</span></div>
-            <div><span>Guesses</span><br><span id="guess-count">0</span></div>
+            <div><span>Game mode</span><br><span id="mode-value">Daily</span></div>
+            <div><span>Guesses</span><br><span id="guess-count">0</span><span id="guess-limit" data-no-translate></span></div>
         </div>
     </header>
 
@@ -28,7 +30,9 @@
             <div id="autocomplete-list" class="autocomplete-items"></div>
         </div>
 
-        <p class="game-help">Choose a driver. Green is an exact match, yellow is close. ▲ means the answer has a higher value; ▼ means lower. Keep guessing until you find the driver.</p>
+        <section id="daily-card" class="hidden" aria-live="polite"></section>
+
+        <p class="game-help">Every day there is a new driver, the same for everyone, and 10 guesses. Green is an exact match, yellow is close. ▲ means the answer has a higher value; ▼ means lower.</p>
 <div class="game-board">
             <div class="board-header">
                 <div class="col driver-col">Driver</div>
