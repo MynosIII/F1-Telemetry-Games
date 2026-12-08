@@ -142,7 +142,7 @@ def update_higher_lower(season, stats, names):
                 r = {"driver": names[did], key: 0}
                 rows.append(r)
             r[key] += s[key]
-        rows.sort(key=lambda r: (-r[key], r["driver"]))
+        rows.sort(key=lambda r: -r[key])  # stable: keeps the old order on ties
         path.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
 
 
