@@ -19,13 +19,93 @@ const gameOverModal = document.getElementById('game-over-modal');
 const gameOverTitle = document.getElementById('game-over-title');
 const playAgainBtn = document.getElementById('play-again-btn');
 
+// Square face crops from telemetry-one.com, with the shared portrait as fallback.
+let driverFaces = {};
+let sharedImages = {};
+let teamLogos = {};
+const loadJson = url => fetch(url).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const facesReady = Promise.all([loadJson('faces.json'), loadJson('/shared/driver_images.json'), loadJson('team-logos.json')])
+    .then(([faces, shared, logos]) => { driverFaces = faces; sharedImages = shared; teamLogos = logos; });
+
+const countryCodes = {
+    'United States Of America': 'us', 'United Kingdom': 'gb', 'Italy': 'it', 'France': 'fr', 'Germany': 'de',
+    'Brazil': 'br', 'Switzerland': 'ch', 'Belgium': 'be', 'Argentina': 'ar', 'Japan': 'jp', 'South Africa': 'za',
+    'Australia': 'au', 'Netherlands': 'nl', 'Austria': 'at', 'Spain': 'es', 'Canada': 'ca', 'Sweden': 'se',
+    'New Zealand': 'nz', 'Finland': 'fi', 'Mexico': 'mx'
+};
+
+// Purple stopwatch, the colour F1 uses for the fastest lap.
+const fastestLapIcon = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="3" width="10" height="5" rx="1.5" fill="#a855f7"/><rect x="22.5" y="7" width="3" height="5" fill="#a855f7"/><path d="M35 10.5l3.5-3.5 2.6 2.6-3.5 3.5z" fill="#a855f7"/><circle cx="24" cy="28" r="16" fill="none" stroke="#a855f7" stroke-width="4"/><path d="M24 28V18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="28" r="2.6" fill="#fff"/></svg>';
+
+function headerImage(src, className, fallbacks = []) {
+    const img = document.createElement('img');
+    img.className = className;
+    img.alt = '';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    const queue = fallbacks.slice();
+    img.onerror = () => { const next = queue.shift(); if (next) img.src = next; else img.remove(); };
+    img.src = src;
+    return img;
+}
+
+function fillHeader(cell, condition) {
+    const label = document.createElement('span');
+    label.className = 'header-label';
+    let visual = null;
+    if (condition.type === 'year') {
+        cell.classList.add('header-year');
+        visual = document.createElement('span');
+        visual.className = 'header-year-number';
+        visual.textContent = condition.value;
+        label.textContent = 'Raced in';
+    } else {
+        label.textContent = condition.label;
+        if (condition.type === 'team' && teamLogos[condition.value]) {
+            visual = headerImage(teamLogos[condition.value], 'header-logo');
+        } else if (condition.type === 'nationality' && countryCodes[condition.value]) {
+            visual = headerImage(`https://flagcdn.com/w160/${countryCodes[condition.value]}.png`, 'header-flag');
+        } else if (condition.type === 'raced_with') {
+            const sources = [driverFaces[condition.value], window.GameImages ? GameImages.resolve(sharedImages[condition.value]) : sharedImages[condition.value]].filter(Boolean);
+            if (sources.length) visual = headerImage(sources[0], 'header-face', sources.slice(1));
+        } else if (condition.type === 'stat' && condition.value === 'hadFastestLap') {
+            visual = document.createElement('span');
+            visual.className = 'header-icon';
+            visual.innerHTML = fastestLapIcon;
+        }
+    }
+    cell.replaceChildren(...[visual, label].filter(Boolean));
+}
+
+function fillCell(cellEl, name) {
+    cellEl.replaceChildren();
+    const photo = document.createElement('div');
+    photo.className = 'cell-photo';
+    const sources = [driverFaces[name], window.GameImages ? GameImages.resolve(sharedImages[name]) : sharedImages[name]].filter(Boolean);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    const next = () => {
+        const src = sources.shift();
+        if (src) img.src = src; else photo.classList.add('empty');
+    };
+    img.onerror = next;
+    photo.append(img);
+    next();
+    const label = document.createElement('span');
+    label.className = 'cell-name';
+    label.textContent = name;
+    cellEl.append(photo, label);
+}
+
 Papa.parse('driver_statistics.csv', {
     download: true,
     header: true,
     skipEmptyLines: true,
     complete: function(results) {
         processData(results.data);
-        startGame();
+        facesReady.then(startGame);
     }
 });
 
@@ -231,7 +311,7 @@ function renderGrid() {
     for (let c = 0; c < 3; c++) {
         let cell = document.createElement('div');
         cell.className = 'header-cell';
-        cell.textContent = grid.cols[c].label;
+        fillHeader(cell, grid.cols[c]);
         gridContainer.appendChild(cell);
     }
     
@@ -239,7 +319,7 @@ function renderGrid() {
         // Row header
         let rowHeader = document.createElement('div');
         rowHeader.className = 'header-cell';
-        rowHeader.textContent = grid.rows[r].label;
+        fillHeader(rowHeader, grid.rows[r]);
         gridContainer.appendChild(rowHeader);
         
         // Cells
@@ -316,7 +396,7 @@ function submitGuess(driver) {
         // Correct
         usedDrivers.add(driver.name);
         cellEl.classList.add('correct');
-        cellEl.innerHTML = driver.name;
+        fillCell(cellEl, driver.name);
         correctCells++;
         
         if (correctCells + failedCells >= 9) {
@@ -339,7 +419,7 @@ function submitGuess(driver) {
             
             if (validDriver) usedDrivers.add(validDriver.name);
             cellEl.classList.add('revealed');
-            cellEl.innerHTML = validDriver ? validDriver.name : "N/A";
+            if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
             failedCells++;
             updateStatus();
             
@@ -366,7 +446,7 @@ function endGame(win) {
                     
                     if (validDriver) usedDrivers.add(validDriver.name);
                     cellEl.classList.add('revealed');
-                    cellEl.innerHTML = validDriver ? validDriver.name : "N/A";
+                    if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
                 }
             }
         }
