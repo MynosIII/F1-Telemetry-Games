@@ -1,7 +1,7 @@
 [
   {
     "driver": "Lewis Hamilton",
-    "wins": 105
+    "wins": 106
   },
   {
     "driver": "Michael Schumacher",
@@ -9,7 +9,7 @@
   },
   {
     "driver": "Max Verstappen",
-    "wins": 71
+    "wins": 76
   },
   {
     "driver": "Sebastian Vettel",
@@ -88,6 +88,10 @@
     "wins": 14
   },
   {
+    "driver": "Lando Norris",
+    "wins": 14
+  },
+  {
     "driver": "David Coulthard",
     "wins": 13
   },
@@ -109,10 +113,6 @@
   },
   {
     "driver": "Rubens Barrichello",
-    "wins": 11
-  },
-  {
-    "driver": "Lando Norris",
     "wins": 11
   },
   {
@@ -144,6 +144,10 @@
     "wins": 10
   },
   {
+    "driver": "Andrea Kimi Antonelli",
+    "wins": 10
+  },
+  {
     "driver": "Oscar Piastri",
     "wins": 9
   },
@@ -153,7 +157,7 @@
   },
   {
     "driver": "Charles Leclerc",
-    "wins": 8
+    "wins": 9
   },
   {
     "driver": "Daniel Ricciardo",
@@ -165,6 +169,10 @@
   },
   {
     "driver": "Denny Hulme",
+    "wins": 8
+  },
+  {
+    "driver": "George Russell",
     "wins": 8
   },
   {
@@ -221,10 +229,6 @@
   },
   {
     "driver": "Michele Alboreto",
-    "wins": 5
-  },
-  {
-    "driver": "George Russell",
     "wins": 5
   },
   {

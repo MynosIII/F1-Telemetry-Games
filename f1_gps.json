@@ -1,11 +1,11 @@
 [
   {
     "driver": "Fernando Alonso",
-    "gps": 428
+    "gps": 451
   },
   {
     "driver": "Lewis Hamilton",
-    "gps": 380
+    "gps": 403
   },
   {
     "driver": "Kimi R\u00e4ikk\u00f6nen",
@@ -24,16 +24,24 @@
     "gps": 308
   },
   {
+    "driver": "Sergio P\u00e9rez",
+    "gps": 306
+  },
+  {
     "driver": "Sebastian Vettel",
     "gps": 300
   },
   {
-    "driver": "Sergio P\u00e9rez",
-    "gps": 283
+    "driver": "Nico H\u00fclkenberg",
+    "gps": 277
   },
   {
     "driver": "Felipe Massa",
     "gps": 271
+  },
+  {
+    "driver": "Valtteri Bottas",
+    "gps": 270
   },
   {
     "driver": "Riccardo Patrese",
@@ -48,24 +56,16 @@
     "gps": 256
   },
   {
-    "driver": "Nico H\u00fclkenberg",
-    "gps": 254
+    "driver": "Max Verstappen",
+    "gps": 256
   },
   {
-    "driver": "Valtteri Bottas",
-    "gps": 247
+    "driver": "Carlos Sainz",
+    "gps": 255
   },
   {
     "driver": "David Coulthard",
     "gps": 247
-  },
-  {
-    "driver": "Max Verstappen",
-    "gps": 233
-  },
-  {
-    "driver": "Carlos Sainz",
-    "gps": 232
   },
   {
     "driver": "Giancarlo Fisichella",
@@ -74,6 +74,10 @@
   {
     "driver": "Mark Webber",
     "gps": 217
+  },
+  {
+    "driver": "Lance Stroll",
+    "gps": 214
   },
   {
     "driver": "Gerhard Berger",
@@ -100,12 +104,20 @@
     "gps": 202
   },
   {
-    "driver": "Michele Alboreto",
-    "gps": 194
+    "driver": "Pierre Gasly",
+    "gps": 201
   },
   {
-    "driver": "Lance Stroll",
-    "gps": 191
+    "driver": "Esteban Ocon",
+    "gps": 198
+  },
+  {
+    "driver": "Charles Leclerc",
+    "gps": 196
+  },
+  {
+    "driver": "Michele Alboreto",
+    "gps": 194
   },
   {
     "driver": "Nigel Mansell",
@@ -124,16 +136,8 @@
     "gps": 181
   },
   {
-    "driver": "Esteban Ocon",
-    "gps": 180
-  },
-  {
     "driver": "Ralf Schumacher",
     "gps": 180
-  },
-  {
-    "driver": "Pierre Gasly",
-    "gps": 178
   },
   {
     "driver": "Graham Hill",
@@ -144,8 +148,12 @@
     "gps": 177
   },
   {
-    "driver": "Charles Leclerc",
-    "gps": 173
+    "driver": "George Russell",
+    "gps": 175
+  },
+  {
+    "driver": "Lando Norris",
+    "gps": 175
   },
   {
     "driver": "Niki Lauda",
@@ -184,15 +192,11 @@
     "gps": 158
   },
   {
-    "driver": "George Russell",
-    "gps": 152
-  },
-  {
     "driver": "John Watson",
     "gps": 152
   },
   {
-    "driver": "Lando Norris",
+    "driver": "Alexander Albon",
     "gps": 152
   },
   {
@@ -228,10 +232,6 @@
     "gps": 131
   },
   {
-    "driver": "Alexander Albon",
-    "gps": 129
-  },
-  {
     "driver": "Adrian Sutil",
     "gps": 128
   },
@@ -260,16 +260,16 @@
     "gps": 117
   },
   {
+    "driver": "Yuki Tsunoda",
+    "gps": 117
+  },
+  {
     "driver": "Jacky Ickx",
     "gps": 116
   },
   {
     "driver": "Damon Hill",
     "gps": 116
-  },
-  {
-    "driver": "Yuki Tsunoda",
-    "gps": 114
   },
   {
     "driver": "Keke Rosberg",
@@ -380,6 +380,10 @@
     "gps": 93
   },
   {
+    "driver": "Oscar Piastri",
+    "gps": 93
+  },
+  {
     "driver": "Takuma Sato",
     "gps": 91
   },
@@ -456,10 +460,6 @@
     "gps": 72
   },
   {
-    "driver": "Oscar Piastri",
-    "gps": 70
-  },
-  {
     "driver": "Bruno Giacomelli",
     "gps": 69
   },
@@ -533,6 +533,10 @@
   },
   {
     "driver": "Jean-\u00c9ric Vergne",
+    "gps": 58
+  },
+  {
+    "driver": "Liam Lawson",
     "gps": 58
   },
   {
@@ -612,6 +616,14 @@
     "gps": 50
   },
   {
+    "driver": "Oliver Bearman",
+    "gps": 50
+  },
+  {
+    "driver": "Franco Colapinto",
+    "gps": 50
+  },
+  {
     "driver": "Derek Daly",
     "gps": 49
   },
@@ -625,6 +637,14 @@
   },
   {
     "driver": "Fran\u00e7ois Cevert",
+    "gps": 47
+  },
+  {
+    "driver": "Gabriel Bortoleto",
+    "gps": 47
+  },
+  {
+    "driver": "Andrea Kimi Antonelli",
     "gps": 47
   },
   {
@@ -657,6 +677,10 @@
   },
   {
     "driver": "Lorenzo Bandini",
+    "gps": 44
+  },
+  {
+    "driver": "Isack Hadjar",
     "gps": 44
   },
   {
@@ -762,10 +786,6 @@
   {
     "driver": "Kazuki Nakajima",
     "gps": 36
-  },
-  {
-    "driver": "Liam Lawson",
-    "gps": 35
   },
   {
     "driver": "Max Chilton",
@@ -888,14 +908,6 @@
     "gps": 27
   },
   {
-    "driver": "Oliver Bearman",
-    "gps": 27
-  },
-  {
-    "driver": "Franco Colapinto",
-    "gps": 27
-  },
-  {
     "driver": "Luis P\u00e9rez-Sala",
     "gps": 26
   },
@@ -932,15 +944,7 @@
     "gps": 25
   },
   {
-    "driver": "Gabriel Bortoleto",
-    "gps": 24
-  },
-  {
     "driver": "David Brabham",
-    "gps": 24
-  },
-  {
-    "driver": "Isack Hadjar",
     "gps": 24
   },
   {
@@ -957,10 +961,6 @@
   },
   {
     "driver": "Eliseo Salazar",
-    "gps": 24
-  },
-  {
-    "driver": "Andrea Kimi Antonelli",
     "gps": 24
   },
   {
@@ -981,6 +981,10 @@
   },
   {
     "driver": "Reine Wisell",
+    "gps": 23
+  },
+  {
+    "driver": "Arvid Lindblad",
     "gps": 23
   },
   {
@@ -1945,6 +1949,10 @@
   },
   {
     "driver": "Walt Hansgen",
+    "gps": 4
+  },
+  {
+    "driver": "Rafael Camara",
     "gps": 4
   },
   {
@@ -3265,6 +3273,10 @@
   },
   {
     "driver": "\u00d3scar Gonz\u00e1lez",
+    "gps": 1
+  },
+  {
+    "driver": "Ryo Hirakawa",
     "gps": 1
   }
 ]

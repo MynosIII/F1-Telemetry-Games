@@ -120,7 +120,7 @@ def update_driver_guess(season, stats, info, names, champion):
         d["wins"] += s["wins"]
         d["podiums"] += s["podiums"]
         d["points"] = clean_points(d["points"] + s["points"])
-        d["poles"] += s["grid1"]  # same rule the original data used: started from P1
+        d["poles"] += s["poles"]  # qualifying P1
         d["gps"] += s["gps"]
         if did == champion:
             d["wcs"] += 1

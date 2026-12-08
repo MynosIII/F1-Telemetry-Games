@@ -299,13 +299,13 @@ const drivers = [
   {
     "name": "Alexander Albon",
     "firstYear": 2019,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 2,
-    "points": 308,
+    "points": 313,
     "poles": 0,
-    "gps": 129
+    "gps": 152
   },
   {
     "name": "Alexander Rossi",
@@ -398,13 +398,13 @@ const drivers = [
   {
     "name": "Andrea Kimi Antonelli",
     "firstYear": 2025,
-    "lastYear": 2025,
-    "wcs": 0,
-    "wins": 0,
-    "podiums": 3,
-    "points": 135,
-    "poles": 0,
-    "gps": 24
+    "lastYear": 2026,
+    "wcs": 1,
+    "wins": 10,
+    "podiums": 21,
+    "points": 546,
+    "poles": 8,
+    "gps": 47
   },
   {
     "name": "Andrea Montermini",
@@ -625,6 +625,17 @@ const drivers = [
     "points": 11,
     "poles": 0,
     "gps": 58
+  },
+  {
+    "name": "Arvid Lindblad",
+    "firstYear": 2026,
+    "lastYear": 2026,
+    "wcs": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 37,
+    "poles": 0,
+    "gps": 23
   },
   {
     "name": "Ayrton Senna",
@@ -1267,13 +1278,13 @@ const drivers = [
   {
     "name": "Carlos Sainz",
     "firstYear": 2015,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 4,
     "podiums": 29,
-    "points": 1257.5,
+    "points": 1268.5,
     "poles": 6,
-    "gps": 232
+    "gps": 255
   },
   {
     "name": "Carroll Shelby",
@@ -1311,13 +1322,13 @@ const drivers = [
   {
     "name": "Charles Leclerc",
     "firstYear": 2018,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
-    "wins": 8,
-    "podiums": 50,
-    "points": 1588,
+    "wins": 9,
+    "podiums": 56,
+    "points": 1816,
     "poles": 27,
-    "gps": 173
+    "gps": 196
   },
   {
     "name": "Charles Pic",
@@ -2466,13 +2477,13 @@ const drivers = [
   {
     "name": "Esteban Ocon",
     "firstYear": 2016,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 1,
     "podiums": 4,
-    "points": 474,
+    "points": 481,
     "poles": 0,
-    "gps": 180
+    "gps": 198
   },
   {
     "name": "Esteban Tuero",
@@ -2576,13 +2587,13 @@ const drivers = [
   {
     "name": "Fernando Alonso",
     "firstYear": 2001,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 2,
     "wins": 32,
     "podiums": 106,
-    "points": 2380,
+    "points": 2387,
     "poles": 22,
-    "gps": 428
+    "gps": 451
   },
   {
     "name": "Franck Lagorce",
@@ -2609,13 +2620,13 @@ const drivers = [
   {
     "name": "Franco Colapinto",
     "firstYear": 2024,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 0,
-    "points": 5,
+    "points": 40,
     "poles": 0,
-    "gps": 27
+    "gps": 50
   },
   {
     "name": "Franco Comotti",
@@ -2796,13 +2807,13 @@ const drivers = [
   {
     "name": "Gabriel Bortoleto",
     "firstYear": 2025,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 0,
-    "points": 19,
+    "points": 34,
     "poles": 0,
-    "gps": 24
+    "gps": 47
   },
   {
     "name": "Gabriele Tarquini",
@@ -2983,13 +2994,13 @@ const drivers = [
   {
     "name": "George Russell",
     "firstYear": 2019,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
-    "wins": 5,
-    "podiums": 24,
-    "points": 953,
-    "poles": 8,
-    "gps": 152
+    "wins": 8,
+    "podiums": 33,
+    "points": 1213,
+    "poles": 14,
+    "gps": 175
   },
   {
     "name": "Georges Berger",
@@ -3797,13 +3808,13 @@ const drivers = [
   {
     "name": "Isack Hadjar",
     "firstYear": 2025,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
-    "podiums": 1,
-    "points": 50,
-    "poles": 0,
-    "gps": 24
+    "podiums": 4,
+    "points": 180,
+    "poles": 1,
+    "gps": 44
   },
   {
     "name": "Ivan Capelli",
@@ -5260,24 +5271,24 @@ const drivers = [
   {
     "name": "Lance Stroll",
     "firstYear": 2017,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 3,
     "points": 315,
     "poles": 1,
-    "gps": 191
+    "gps": 214
   },
   {
     "name": "Lando Norris",
     "firstYear": 2019,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 1,
-    "wins": 11,
-    "podiums": 44,
-    "points": 1344,
-    "poles": 16,
-    "gps": 152
+    "wins": 14,
+    "podiums": 51,
+    "points": 1595,
+    "poles": 20,
+    "gps": 175
   },
   {
     "name": "Larry Crockett",
@@ -5403,24 +5414,24 @@ const drivers = [
   {
     "name": "Lewis Hamilton",
     "firstYear": 2007,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 7,
-    "wins": 105,
-    "podiums": 202,
-    "points": 4955.5,
-    "poles": 104,
-    "gps": 380
+    "wins": 106,
+    "podiums": 209,
+    "points": 5211.5,
+    "poles": 105,
+    "gps": 403
   },
   {
     "name": "Liam Lawson",
     "firstYear": 2023,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 0,
-    "points": 44,
+    "points": 128,
     "poles": 0,
-    "gps": 35
+    "gps": 58
   },
   {
     "name": "Lloyd Ruby",
@@ -5920,13 +5931,13 @@ const drivers = [
   {
     "name": "Max Verstappen",
     "firstYear": 2015,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 4,
-    "wins": 71,
-    "podiums": 127,
-    "points": 3301.5,
-    "poles": 48,
-    "gps": 233
+    "wins": 76,
+    "podiums": 141,
+    "points": 3622.5,
+    "poles": 50,
+    "gps": 256
   },
   {
     "name": "Max de Terra",
@@ -6349,13 +6360,13 @@ const drivers = [
   {
     "name": "Nico Hülkenberg",
     "firstYear": 2010,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 1,
-    "points": 614,
+    "points": 626,
     "poles": 1,
-    "gps": 254
+    "gps": 277
   },
   {
     "name": "Nico Rosberg",
@@ -6481,13 +6492,13 @@ const drivers = [
   {
     "name": "Oliver Bearman",
     "firstYear": 2024,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 0,
-    "points": 46,
+    "points": 66,
     "poles": 0,
-    "gps": 27
+    "gps": 50
   },
   {
     "name": "Olivier Beretta",
@@ -6569,13 +6580,13 @@ const drivers = [
   {
     "name": "Oscar Piastri",
     "firstYear": 2023,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 9,
-    "podiums": 26,
-    "points": 728,
+    "podiums": 31,
+    "points": 907,
     "poles": 6,
-    "gps": 70
+    "gps": 93
   },
   {
     "name": "Oswald Karch",
@@ -7207,13 +7218,13 @@ const drivers = [
   {
     "name": "Pierre Gasly",
     "firstYear": 2017,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 1,
     "podiums": 5,
-    "points": 446,
-    "poles": 0,
-    "gps": 178
+    "points": 498,
+    "poles": 1,
+    "gps": 201
   },
   {
     "name": "Pierre Levegh",
@@ -7269,6 +7280,17 @@ const drivers = [
     "points": 8,
     "poles": 0,
     "gps": 19
+  },
+  {
+    "name": "Rafael Camara",
+    "firstYear": 2026,
+    "lastYear": 2026,
+    "wcs": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 0,
+    "poles": 0,
+    "gps": 4
   },
   {
     "name": "Ralf Schumacher",
@@ -7920,6 +7942,17 @@ const drivers = [
     "gps": 27
   },
   {
+    "name": "Ryo Hirakawa",
+    "firstYear": 2026,
+    "lastYear": 2026,
+    "wcs": 0,
+    "wins": 0,
+    "podiums": 0,
+    "points": 1,
+    "poles": 0,
+    "gps": 1
+  },
+  {
     "name": "Sakon Yamamoto",
     "firstYear": 2006,
     "lastYear": 2010,
@@ -8021,13 +8054,13 @@ const drivers = [
   {
     "name": "Sergio Pérez",
     "firstYear": 2011,
-    "lastYear": 2024,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 6,
     "podiums": 39,
     "points": 1585,
     "poles": 3,
-    "gps": 283
+    "gps": 306
   },
   {
     "name": "Shinji Nakano",
@@ -8670,13 +8703,13 @@ const drivers = [
   {
     "name": "Valtteri Bottas",
     "firstYear": 2013,
-    "lastYear": 2024,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 10,
     "podiums": 67,
     "points": 1788,
     "poles": 20,
-    "gps": 247
+    "gps": 270
   },
   {
     "name": "Vern Schuppan",
@@ -8912,13 +8945,13 @@ const drivers = [
   {
     "name": "Yuki Tsunoda",
     "firstYear": 2021,
-    "lastYear": 2025,
+    "lastYear": 2026,
     "wcs": 0,
     "wins": 0,
     "podiums": 0,
-    "points": 108,
+    "points": 109,
     "poles": 0,
-    "gps": 114
+    "gps": 117
   },
   {
     "name": "Yves Cabantous",
