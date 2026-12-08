@@ -119,12 +119,13 @@ function processData(data) {
     let yearCounts = {};
     
     data.forEach(row => {
+        // Read every Team_N / Year_N column, however many the CSV has.
         let teams = [];
-        for (let i = 1; i <= 13; i++) {
+        for (let i = 1; row[`Team_${i}`] !== undefined; i++) {
             if (row[`Team_${i}`]) teams.push(row[`Team_${i}`]);
         }
         let years = [];
-        for (let i = 1; i <= 22; i++) {
+        for (let i = 1; row[`Year_${i}`] !== undefined; i++) {
             if (row[`Year_${i}`]) years.push(row[`Year_${i}`]);
         }
         
