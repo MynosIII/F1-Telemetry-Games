@@ -19,13 +19,43 @@ const gameOverModal = document.getElementById('game-over-modal');
 const gameOverTitle = document.getElementById('game-over-title');
 const playAgainBtn = document.getElementById('play-again-btn');
 
+// Square face crops from telemetry-one.com, with the shared portrait as fallback.
+let driverFaces = {};
+let sharedImages = {};
+const facesReady = Promise.all([
+    fetch('faces.json').then(r => r.ok ? r.json() : {}).catch(() => ({})),
+    fetch('/shared/driver_images.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+]).then(([faces, shared]) => { driverFaces = faces; sharedImages = shared; });
+
+function fillCell(cellEl, name) {
+    cellEl.replaceChildren();
+    const photo = document.createElement('div');
+    photo.className = 'cell-photo';
+    const sources = [driverFaces[name], window.GameImages ? GameImages.resolve(sharedImages[name]) : sharedImages[name]].filter(Boolean);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.decoding = 'async';
+    img.referrerPolicy = 'no-referrer';
+    const next = () => {
+        const src = sources.shift();
+        if (src) img.src = src; else photo.classList.add('empty');
+    };
+    img.onerror = next;
+    photo.append(img);
+    next();
+    const label = document.createElement('span');
+    label.className = 'cell-name';
+    label.textContent = name;
+    cellEl.append(photo, label);
+}
+
 Papa.parse('driver_statistics.csv', {
     download: true,
     header: true,
     skipEmptyLines: true,
     complete: function(results) {
         processData(results.data);
-        startGame();
+        facesReady.then(startGame);
     }
 });
 
@@ -316,7 +346,7 @@ function submitGuess(driver) {
         // Correct
         usedDrivers.add(driver.name);
         cellEl.classList.add('correct');
-        cellEl.innerHTML = driver.name;
+        fillCell(cellEl, driver.name);
         correctCells++;
         
         if (correctCells + failedCells >= 9) {
@@ -339,7 +369,7 @@ function submitGuess(driver) {
             
             if (validDriver) usedDrivers.add(validDriver.name);
             cellEl.classList.add('revealed');
-            cellEl.innerHTML = validDriver ? validDriver.name : "N/A";
+            if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
             failedCells++;
             updateStatus();
             
@@ -366,7 +396,7 @@ function endGame(win) {
                     
                     if (validDriver) usedDrivers.add(validDriver.name);
                     cellEl.classList.add('revealed');
-                    cellEl.innerHTML = validDriver ? validDriver.name : "N/A";
+                    if (validDriver) fillCell(cellEl, validDriver.name); else cellEl.textContent = "N/A";
                 }
             }
         }
